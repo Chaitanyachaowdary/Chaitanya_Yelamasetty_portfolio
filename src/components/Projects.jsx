@@ -3,7 +3,14 @@ import Section from './Section';
 import ProjectCard from './ProjectCard';
 import ProjectModal from './ProjectModal';
 import { PROJECTS, PROJECT_CATEGORIES } from '../constants.jsx';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import HorizontalGallery from './HorizontalGallery';
+import Archive from './Archive';
+import useCinematic from '../lib/useCinematic';
+import useMatchMedia, { PIN_QUERY } from '../lib/useMatchMedia';
+
+// Archived practice clones are listed in the Archive table, not the grid.
+const MAIN = PROJECTS.filter((p) => !p.archive);
 
 const container = {
   hidden: { opacity: 0 },
@@ -26,22 +33,28 @@ const GROUPS = [
 const Projects = () => {
   const [filter, setFilter] = useState('All');
   const [openProject, setOpenProject] = useState(null);
+  const reduce = useReducedMotion();
+  const cinematic = useCinematic();
+  const canPin = useMatchMedia(PIN_QUERY);
+  // Sideways pinned gallery for client work: cinematic mode, large screens only.
+  const gallery = cinematic && !reduce && canPin;
 
   const filtered = useMemo(
-    () => (filter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.category === filter)),
+    () => (filter === 'All' ? MAIN : MAIN.filter((p) => p.category === filter)),
     [filter]
   );
 
   return (
     <Section
       id="projects"
+      ghost="WORK"
       title="Things I've Built"
       eyebrow="Selected work"
       intro="Client and product work first, then the things I built to learn something specific. Open any card for the full story."
     >
       <div className="flex flex-wrap justify-center gap-2 mb-10">
         {PROJECT_CATEGORIES.map((cat) => {
-          const count = cat === 'All' ? PROJECTS.length : PROJECTS.filter((p) => p.category === cat).length;
+          const count = cat === 'All' ? MAIN.length : MAIN.filter((p) => p.category === cat).length;
           const active = filter === cat;
           return (
             <button
@@ -67,6 +80,18 @@ const Projects = () => {
         GROUPS.map(({ kind, heading, blurb }) => {
           const items = filtered.filter((p) => p.kind === kind);
           if (items.length === 0) return null;
+          if (gallery && kind === 'client') {
+            return (
+              <HorizontalGallery
+                key={kind}
+                items={items}
+                heading={heading}
+                blurb={blurb}
+                headingId={`projects-${kind}`}
+                onOpen={setOpenProject}
+              />
+            );
+          }
           return (
             <div key={kind} className="mb-14 last:mb-0" role="group" aria-labelledby={`projects-${kind}`}>
               <div className="mb-6">
@@ -82,11 +107,12 @@ const Projects = () => {
                 whileInView="show"
                 viewport={{ once: true, amount: 'some' }}
               >
-                {items.map((project) => (
+                {items.map((project, i) => (
                   <ProjectCard
                     key={project.title}
                     project={project}
                     headingLevel="h4"
+                    index={i + 1}
                     onOpen={() => setOpenProject(project)}
                   />
                 ))}
@@ -103,8 +129,8 @@ const Projects = () => {
           animate="show"
         >
           <AnimatePresence mode="popLayout">
-            {filtered.map((project) => (
-              <ProjectCard key={project.title} project={project} onOpen={() => setOpenProject(project)} />
+            {filtered.map((project, i) => (
+              <ProjectCard key={project.title} project={project} index={i + 1} onOpen={() => setOpenProject(project)} />
             ))}
           </AnimatePresence>
         </motion.div>
@@ -114,6 +140,8 @@ const Projects = () => {
         <p className="text-center text-medium-gray mt-8">No projects in this category yet.</p>
       )}
 
+      <Archive />
+
       <ProjectModal project={openProject} onClose={() => setOpenProject(null)} />
 
       <div className="mt-12 text-center">
@@ -121,7 +149,7 @@ const Projects = () => {
           href="https://github.com/Chaitanyachaowdary?tab=repositories"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block px-8 py-3 border-2 border-accent text-accent font-semibold rounded-full hover:bg-accent hover:text-primary transition-all duration-300 shadow-[0_0_15px_rgba(56,189,248,0.3)] hover:shadow-[0_0_25px_rgba(56,189,248,0.6)] transform hover:-translate-y-1"
+          className="inline-block px-8 py-3 border-2 border-accent text-accent font-semibold rounded-full hover:bg-accent hover:text-primary transition-all duration-300 shadow-[0_0_15px_rgb(var(--c-accent)/0.3)] hover:shadow-[0_0_25px_rgb(var(--c-accent)/0.6)] transform hover:-translate-y-1"
         >
           View More on GitHub
         </a>

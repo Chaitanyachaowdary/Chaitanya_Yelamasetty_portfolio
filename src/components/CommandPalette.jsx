@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import useOverlayLock from '../lib/useOverlayLock';
+import { PALETTES, setAccent } from '../lib/useAccent';
+import { setCinematic } from '../lib/useCinematic';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const scrollToId = (id) => {
@@ -28,12 +30,21 @@ const COMMANDS = [
   { group: 'Navigate', label: 'Home', kind: 'nav', action: () => scrollToId('hero'), icon: <NavIcon /> },
   { group: 'Navigate', label: 'About', kind: 'nav', action: () => scrollToId('about'), icon: <NavIcon /> },
   { group: 'Navigate', label: 'Experience', kind: 'nav', action: () => scrollToId('experience'), icon: <NavIcon /> },
-  { group: 'Navigate', label: 'Client Work', kind: 'nav', action: () => scrollToId('clients'), icon: <NavIcon /> },
   { group: 'Navigate', label: 'Skills', kind: 'nav', action: () => scrollToId('skills'), icon: <NavIcon /> },
+  { group: 'Navigate', label: 'Case studies', kind: 'nav', action: () => scrollToId('case-studies'), icon: <NavIcon /> },
   { group: 'Navigate', label: 'Projects', kind: 'nav', action: () => scrollToId('projects'), icon: <NavIcon /> },
   { group: 'Navigate', label: 'Certifications', kind: 'nav', action: () => scrollToId('certifications'), icon: <NavIcon /> },
   { group: 'Navigate', label: 'Education', kind: 'nav', action: () => scrollToId('education'), icon: <NavIcon /> },
   { group: 'Navigate', label: 'Contact', kind: 'nav', action: () => scrollToId('contact'), icon: <NavIcon /> },
+  { group: 'Look', label: 'Cinematic mode on', kind: 'action', action: () => setCinematic(true), icon: <SparkIcon /> },
+  { group: 'Look', label: 'Cinematic mode off (normal)', kind: 'action', action: () => setCinematic(false), icon: <SparkIcon /> },
+  ...PALETTES.map((p) => ({
+    group: 'Look',
+    label: `Accent colour: ${p.label}`,
+    kind: 'action',
+    action: () => setAccent(p.id),
+    icon: <span aria-hidden="true" className="inline-block h-3.5 w-3.5 rounded-full" style={{ background: p.swatch }} />,
+  })),
   { group: 'Connect', label: 'Email me', kind: 'link', action: () => { window.location.href = 'mailto:chaitanyachowdary4e3@gmail.com'; }, icon: <MailIcon /> },
   { group: 'Connect', label: 'GitHub', kind: 'link', action: () => window.open('https://github.com/Chaitanyachaowdary', '_blank'), icon: <LinkIcon /> },
   { group: 'Connect', label: 'LinkedIn', kind: 'link', action: () => window.open('https://www.linkedin.com/in/chaitanya-yelamasetty', '_blank'), icon: <LinkIcon /> },

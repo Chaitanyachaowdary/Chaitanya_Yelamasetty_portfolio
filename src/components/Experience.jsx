@@ -4,7 +4,7 @@ import Section from './Section';
 import { EXPERIENCE } from '../constants';
 import { motion } from 'framer-motion';
 
-const ExperienceItem = ({ role, company, logoUrl, accent, period, description, index }) => {
+const ExperienceItem = ({ role, company, logoUrl, accent, period, description, client, index }) => {
     const resolvedLogo = logoUrl && !/^https?:/i.test(logoUrl) ? `${import.meta.env.BASE_URL}${logoUrl}` : logoUrl;
     return (
         <motion.div
@@ -15,14 +15,14 @@ const ExperienceItem = ({ role, company, logoUrl, accent, period, description, i
             transition={{ duration: 0.5, delay: index * 0.2 }}
         >
             <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-secondary group-hover:bg-accent transition-colors duration-300"></div>
-            <div className="absolute left-[-6px] top-8 w-4 h-4 rounded-full bg-secondary border-2 border-primary group-hover:bg-accent transition-colors duration-300 shadow-[0_0_10px_rgba(56,189,248,0.5)]"></div>
+            <div className="absolute left-[-6px] top-8 w-4 h-4 rounded-full bg-secondary border-2 border-primary group-hover:bg-accent transition-colors duration-300 shadow-[0_0_10px_rgb(var(--c-accent)/0.5)]"></div>
 
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-3">
                 <div className="flex items-center gap-3">
                     {resolvedLogo ? (
                         <img src={resolvedLogo} alt={`${company} logo`} className="w-11 h-11 rounded-lg object-contain bg-elevated/[0.06] p-1 border border-secondary" />
                     ) : (
-                        <div className={`w-11 h-11 rounded-lg bg-gradient-to-br ${accent || 'from-sky-500 to-cyan-400'} flex items-center justify-center text-primary text-lg font-extrabold shadow-md`}>
+                        <div className={`w-11 h-11 rounded-lg bg-gradient-to-br ${accent || 'from-accent to-accent2'} flex items-center justify-center text-primary text-lg font-extrabold shadow-md`}>
                             {company[0]}
                         </div>
                     )}
@@ -34,6 +34,28 @@ const ExperienceItem = ({ role, company, logoUrl, accent, period, description, i
                     {period}
                 </span>
             </div>
+
+            {client && (
+                <p className="mb-4 flex flex-wrap items-center gap-2 text-sm text-medium-gray">
+                    <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Client</span>
+                    {/* The logo is white, so it sits on a dark chip in both themes. */}
+                    <img
+                        src={`${import.meta.env.BASE_URL}${client.logoUrl}`}
+                        alt=""
+                        className="h-7 w-auto max-w-[100px] rounded bg-[#0a0908] object-contain px-1.5 py-1"
+                    />
+                    <a
+                        href={client.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[44px] items-center font-semibold text-light-gray underline decoration-accent/50 underline-offset-4 hover:text-accent"
+                    >
+                        {client.name}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    <span>· {client.project}</span>
+                </p>
+            )}
 
             <ul className="list-disc list-outside ml-5 space-y-2 text-medium-gray">
                 {description.map((point, i) => (

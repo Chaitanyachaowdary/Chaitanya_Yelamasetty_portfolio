@@ -1,6 +1,7 @@
 // src/components/Contact.jsx
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { workerFetch } from '../lib/turnstile';
 import Section from './Section';
 import { motion } from 'framer-motion';
 import { WHATSAPP_URL } from '../lib/whatsapp';
@@ -82,10 +83,48 @@ const Contact = () => {
     const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
     const fallbackEmail = 'chaitanyachowdary4e3@gmail.com';
 
+    // Honeypot: a field people never see or reach. Simple bots fill every field;
+    // when it has a value, act as if sent and send nothing.
+    const trapRef = useRef(null);
+    const openedAt = useRef(Date.now());
+
     const handleSubmit = async (e) => {
         e.preventDefault();
+        // Trap only when the hidden field is filled AND the form went in under
+        // 3 s: a person whose browser autofilled it still gets their message sent.
+        if (trapRef.current?.value && Date.now() - openedAt.current < 3000) {
+            setSubmitStatus('success');
+            setFormData({ name: '', email: '', phone: '', message: '' });
+            return;
+        }
         setIsSubmitting(true);
         setSubmitStatus(null);
+
+        // First choice: straight to Chaitanya's inbox through the worker (with an
+        // automatic thank-you). If that route is not set up yet (503), is busy
+        // (429), the bot check could not run (401), or it cannot be reached,
+        // fall through to the form service or the mail app below.
+        const ask = import.meta.env.VITE_ASK_ENDPOINT;
+        if (ask) {
+            try {
+                const res = await workerFetch(`${ask.replace(/\/+$/, '')}/contact`, formData);
+                if (res.ok) {
+                    setSubmitStatus('success');
+                    setFormData({ name: '', email: '', phone: '', message: '' });
+                    setIsSubmitting(false);
+                    setTimeout(() => setSubmitStatus(null), 5000);
+                    return;
+                }
+                if (![401, 429, 503].includes(res.status)) throw new Error(`contact ${res.status}`);
+            } catch {
+                if (!endpoint) {
+                    setSubmitStatus('error');
+                    setIsSubmitting(false);
+                    setTimeout(() => setSubmitStatus(null), 5000);
+                    return;
+                }
+            }
+        }
 
         if (!endpoint) {
             const phoneLine = formData.phone ? `\nPhone: ${formData.phone}` : '';
@@ -203,12 +242,18 @@ const Contact = () => {
                         <p id="form-required-hint" className="text-sm text-medium-gray mb-6">Name, email and message are required.</p>
 
                         <form onSubmit={handleSubmit} className="flex flex-col flex-grow gap-5">
+                            {/* Honeypot: off-screen, out of the tab order and hidden from screen readers. */}
+                            <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+                                <label htmlFor="hp_x7q">Leave this empty</label>
+                                <input ref={trapRef} type="text" id="hp_x7q" name="hp_x7q" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other" defaultValue="" />
+                            </div>
                             <div>
                                 <label htmlFor="name" className="block text-sm font-medium text-medium-gray mb-2">Name</label>
                                 <input
                                     type="text"
                                     id="name"
                                     name="name"
+                                    maxLength={100}
                                     required
                                     autoComplete="name"
                                     aria-describedby="form-required-hint"
@@ -224,6 +269,7 @@ const Contact = () => {
                                     type="email"
                                     id="email"
                                     name="email"
+                                    maxLength={254}
                                     required
                                     autoComplete="email"
                                     aria-describedby="form-required-hint"
@@ -241,6 +287,7 @@ const Contact = () => {
                                     type="tel"
                                     id="phone"
                                     name="phone"
+                                    maxLength={30}
                                     inputMode="tel"
                                     autoComplete="tel"
                                     value={formData.phone}
@@ -254,6 +301,7 @@ const Contact = () => {
                                 <textarea
                                     id="message"
                                     name="message"
+                                    maxLength={3000}
                                     required
                                     aria-describedby="form-required-hint"
                                     value={formData.message}

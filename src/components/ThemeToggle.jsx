@@ -8,6 +8,8 @@
 //
 // It is a real <button> with aria-pressed, so a screen reader announces the
 // current state rather than just "button".
+import { flushSync } from 'react-dom';
+import withViewTransition from '../lib/viewTransition';
 import React, { useEffect, useState } from 'react';
 
 const STORAGE_KEY = 'cy_theme';
@@ -22,7 +24,7 @@ function currentTheme() {
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#0b1120');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#faf9f7' : '#0a0908');
 }
 
 export default function ThemeToggle({ className = '' }) {
@@ -47,13 +49,16 @@ export default function ThemeToggle({ className = '' }) {
     return () => mq.removeEventListener?.('change', onChange);
   }, []);
 
-  const toggle = () => {
+  const toggle = (event) => {
     // Read the live attribute rather than React state. State can drift from the
     // DOM — the pre-paint script in index.html sets the attribute before this
     // component ever mounts — and a stale read makes the first click a no-op.
     const next = currentTheme() === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-    setTheme(next);
+    // The new theme spreads out in a circle from the button (View Transitions).
+    withViewTransition(() => {
+      applyTheme(next);
+      flushSync(() => setTheme(next));
+    }, event);
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
