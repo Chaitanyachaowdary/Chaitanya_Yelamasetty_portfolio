@@ -6,6 +6,9 @@ import Magnetic from './Magnetic';
 import ParticleField from './ParticleField';
 
 const techCount = Object.values(SKILLS).reduce((a, g) => a + g.length, 0);
+// Only projects he built and shipped: no archived practice clones and no
+// platform he is taking over from a vendor (Blimey).
+const shippedCount = PROJECTS.filter((p) => !p.archive && !p.takeover).length;
 const current = EXPERIENCE[0];
 const topStack = ['React', 'TypeScript', 'Node.js', 'Hono', 'Drizzle', 'PostgreSQL'];
 
@@ -37,8 +40,8 @@ const Hero = () => {
   const bgY = useTransform(scrollY, [0, 700], [0, 140]);
 
   return (
-    <section id="hero" className="min-h-screen flex items-center pt-28 pb-16 relative overflow-hidden">
-      <motion.div className="absolute inset-0 -z-10" style={{ y: bgY }} aria-hidden="true">
+    <section id="hero" className="min-h-screen flex items-center pt-28 pb-16 relative">
+      <motion.div className="absolute inset-y-0 left-[calc(50%-50vw)] w-screen -z-10 overflow-hidden" style={{ y: bgY }} aria-hidden="true">
         <ParticleField />
       </motion.div>
       <div className="w-full grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -58,13 +61,25 @@ const Hero = () => {
             <span className="hidden sm:inline">Bengaluru · Remote · Hybrid · Onsite</span>
           </motion.div>
 
-          <motion.h1
-            {...rise(0.08)}
-            className="text-[12.5vw] leading-[0.95] sm:text-6xl lg:text-8xl font-extrabold tracking-tightest mb-5"
-          >
-            <span className="block text-light-gray">Chaitanya</span>
-            <span className="block text-gradient">Yelamasetty</span>
-          </motion.h1>
+          {/* Each line of the name rises out of a mask, like film titles.
+              Under reduced motion MotionConfig drops the movement. */}
+          <h1 className="text-[12.5vw] leading-[0.95] sm:text-6xl lg:text-8xl font-extrabold tracking-tightest mb-5">
+            {[
+              ['Chaitanya', 'text-light-gray'],
+              ['Yelamasetty', 'text-gradient'],
+            ].map(([word, cls], i) => (
+              <span key={word} className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
+                <motion.span
+                  className={`block ${cls}`}
+                  initial={{ y: '110%', rotate: 4 }}
+                  animate={{ y: '0%', rotate: 0 }}
+                  transition={{ duration: 1, delay: 0.1 + i * 0.12, ease }}
+                >
+                  {word}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
 
           {/* One claim, stated once. The cycling job-title rotator that used to
               live here is a pattern any developer could write; this says the one
@@ -95,7 +110,7 @@ const Hero = () => {
             <Magnetic>
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 px-7 py-3.5 bg-accent text-primary text-base font-bold rounded-full hover:bg-accent-hover transition-all duration-300 shadow-lg hover:shadow-[0_0_35px_-6px_rgba(56,189,248,0.6)]"
+                className="group inline-flex items-center gap-2 px-7 py-3.5 bg-accent text-primary text-base font-bold rounded-full hover:bg-accent-hover transition-all duration-300 shadow-lg hover:shadow-[0_0_35px_-6px_rgb(var(--c-accent)/0.6)]"
               >
                 View my work
                 <svg className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
@@ -146,15 +161,29 @@ const Hero = () => {
             </div>
           </div>
 
+          {/* Portrait in a glass frame with an ember key light (cinematic redesign). */}
+          {/* .card makes every direct child position:relative, so the glow is a
+              shadow on the image rather than an absolutely placed layer. */}
+          <div className="card row-span-2 p-2 shadow-[0_0_70px_-20px_rgb(var(--c-accent-hover)/0.7)]">
+            <img
+              src={`${import.meta.env.BASE_URL}me-hero.webp`}
+              alt="Chaitanya Yelamasetty"
+              width="1080"
+              height="1218"
+              fetchPriority="high"
+              className="h-full max-h-[300px] w-full rounded-[1rem] object-cover object-top"
+            />
+          </div>
+
           {/* Stat — projects */}
           <div className="card p-5 flex flex-col justify-center">
-            <p className="text-4xl font-extrabold text-gradient-accent"><CountUp end={PROJECTS.length} suffix="+" /></p>
+            <p className="text-4xl font-extrabold text-gradient-accent"><CountUp end={shippedCount} /></p>
             <p className="text-medium-gray text-sm mt-1">Projects shipped</p>
           </div>
 
           {/* Stat — tech */}
           <div className="card p-5 flex flex-col justify-center">
-            <p className="text-4xl font-extrabold text-gradient-accent"><CountUp end={techCount} suffix="+" /></p>
+            <p className="text-4xl font-extrabold text-gradient-accent"><CountUp end={techCount} /></p>
             <p className="text-medium-gray text-sm mt-1">Technologies</p>
           </div>
 

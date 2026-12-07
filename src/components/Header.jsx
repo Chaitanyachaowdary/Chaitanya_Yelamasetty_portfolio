@@ -3,13 +3,15 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ThemeToggle from './ThemeToggle';
+import CinematicToggle from './CinematicToggle';
+import PalettePicker from './PalettePicker';
 
 // Reusable component for desktop navigation links
 const NavLink = ({ href, children, active }) => (
   <a
     href={href}
     aria-current={active ? 'page' : undefined}
-    className={`${active ? 'text-accent' : 'text-medium-gray hover:text-accent'} transition-colors duration-300 px-3 py-2 text-sm font-medium relative group`}
+    className={`${active ? 'text-accent' : 'text-medium-gray hover:text-accent'} transition-colors duration-300 px-2.5 py-2 text-sm font-medium whitespace-nowrap relative group`}
   >
     {children}
     <span className={`absolute left-0 bottom-0 h-0.5 bg-accent transition-all duration-300 ${active ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
@@ -40,7 +42,7 @@ const SocialIconLink = ({ href, label, children }) => (
   </a>
 );
 
-const SECTIONS = ['about', 'experience', 'clients', 'skills', 'projects', 'certifications', 'education'];
+const SECTIONS = ['about', 'experience', 'skills', 'case-studies', 'projects', 'certifications', 'education'];
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -58,12 +60,14 @@ const Header = () => {
   }, []);
 
   useEffect(() => {
+    // The callback only receives sections whose state changed, so keep the
+    // state of all of them. When none is in the band (hero, statement, skill
+    // bands, chapter breaks), clear the highlight instead of leaving a stale one.
+    const inBand = new Map();
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActiveSection(visible.target.id);
+        entries.forEach((e) => inBand.set(e.target.id, e.isIntersecting));
+        setActiveSection(SECTIONS.find((id) => inBand.get(id)) ?? '');
       },
       { rootMargin: '-30% 0px -55% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] }
     );
@@ -85,37 +89,45 @@ const Header = () => {
           <a href="#hero" onClick={closeMenu} className="flex items-center text-lg md:text-2xl font-bold text-light-gray hover:text-accent transition-colors duration-300 z-10">
             <img
               src={`${import.meta.env.BASE_URL}my-avatar.png`}
-              alt="Profile"
+              alt=""
               className="w-10 h-10 md:w-12 md:h-12 rounded-full mr-3 object-cover flex-shrink-0"
             />
-            <span>Chaitanya Yelamasetty</span>
+            {/* Under 380 px the name and four buttons do not fit; keep the name for screen readers. */}
+            <span className="max-[379px]:sr-only">Chaitanya Yelamasetty</span>
           </a>
 
           {/* Desktop Navigation & Buttons - Right Section */}
-          <nav className="hidden lg:flex items-center space-x-4">
-            <ul className="flex space-x-3 xl:space-x-5 ml-4 xl:ml-8">
+          {/* Full nav from xl (1280 px). Below that the menu button is used:
+              all the links and controls did not fit at 1024-1279 and were
+              pushed off the right edge. Social links live in the hero, the
+              footer and the mobile menu, so they are not repeated here. */}
+          <nav className="hidden xl:flex items-center gap-3">
+            <ul className="flex gap-1 ml-2 2xl:gap-3 2xl:ml-6">
               <li><NavLink href="#about" active={activeSection === 'about'}>About</NavLink></li>
               <li><NavLink href="#experience" active={activeSection === 'experience'}>Experience</NavLink></li>
-              <li><NavLink href="#clients" active={activeSection === 'clients'}>Clients</NavLink></li>
               <li><NavLink href="#skills" active={activeSection === 'skills'}>Skills</NavLink></li>
+              <li><NavLink href="#case-studies" active={activeSection === 'case-studies'}>Case studies</NavLink></li>
               <li><NavLink href="#projects" active={activeSection === 'projects'}>Projects</NavLink></li>
               <li><NavLink href="#certifications" active={activeSection === 'certifications'}>Certifications</NavLink></li>
               <li><NavLink href="#education" active={activeSection === 'education'}>Education</NavLink></li>
             </ul>
 
-            <div className="flex items-center space-x-4 ml-4">
+            <div className="flex items-center gap-2 2xl:gap-3">
               <button
                 type="button"
                 onClick={() => window.__openCommandPalette?.()}
-                aria-label="Open command palette"
-                className="hidden xl:flex items-center gap-2 px-3 py-2 text-sm text-medium-gray border border-secondary rounded-md hover:border-accent/50 hover:text-light-gray transition-colors duration-300"
+                aria-label="Search"
+                aria-keyshortcuts="Meta+K Control+K"
+                className="flex h-11 min-w-[44px] items-center justify-center gap-2 px-3 text-sm text-medium-gray border border-secondary rounded-md hover:border-accent/50 hover:text-light-gray transition-colors duration-300"
               >
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-                <span>Search</span>
-                <kbd className="text-[10px] bg-secondary border border-secondary rounded px-1.5 py-0.5">⌘K</kbd>
+                <span className="hidden 2xl:inline">Search</span>
+                <kbd className="hidden 2xl:inline text-[10px] bg-secondary border border-secondary rounded px-1.5 py-0.5">⌘K</kbd>
               </button>
+              <CinematicToggle wide />
+              <PalettePicker />
               <ThemeToggle />
-              <a href="#contact" className="px-4 py-2 bg-accent text-primary font-bold rounded-md hover:bg-accent-hover transition-colors duration-300 shadow-md">
+              <a href="#contact" className="whitespace-nowrap px-4 py-2 bg-accent text-primary font-bold rounded-md hover:bg-accent-hover transition-colors duration-300 shadow-md">
                 Contact Me
               </a>
               {/* RESUME-CTA-DESKTOP — disabled until a fresh PDF is ready; uncomment to re-enable
@@ -129,31 +141,20 @@ const Header = () => {
               </a>
               */}
 
-              {/* Social Media Icons for Desktop (2xl+ only — keeps the header from overflowing at lg/xl) */}
-              <div className="hidden 2xl:flex items-center space-x-4">
-              <SocialIconLink href="https://github.com/Chaitanyachaowdary" label="GitHub profile">
-                <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" /></svg>
-              </SocialIconLink>
-              <SocialIconLink href="https://www.linkedin.com/in/chaitanya-yelamasetty" label="LinkedIn profile">
-                <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-4.47 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.59-11.018-3.714v-2.155z" /></svg>
-              </SocialIconLink>
-              <SocialIconLink href="https://www.instagram.com/chaitanya_chowdary.317" label="Instagram profile">
-                <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m0 2A3.8 3.8 0 0 0 4 7.8v8.4a3.8 3.8 0 0 0 3.8 3.8h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8m12.9 1.3a1 1 0 1 1-2 0 1 1 0 0 1 2 0M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" /></svg>
-              </SocialIconLink>
-              <SocialIconLink href="https://x.com/chaitanyatarak9" label="X (Twitter) profile">
-                <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M18.901 1.144h3.762L14.417 9.87l7.545 11.002h-6.24L11.564 12.012l-6.31 8.864H1.385l8.037-11.196L1.082 1.144h7.828l4.914 6.789L18.901 1.144zm-1.666 17.502h2.208L7.697 3.529H5.35L17.235 18.646z" /></svg>
-              </SocialIconLink>
-              </div>
             </div>
           </nav>
 
           {/* Mobile Menu Button (Hamburger/Close Icon) */}
-          <div className="lg:hidden flex items-center gap-1">
+          <div className="xl:hidden flex items-center gap-1">
+            <CinematicToggle compact />
+            <PalettePicker />
             <ThemeToggle />
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="inline-flex h-11 w-11 items-center justify-center text-light-gray hover:text-accent focus:outline-none"
-              aria-label="Toggle menu"
+              aria-label="Menu"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 {isMenuOpen ? (
@@ -172,17 +173,18 @@ const Header = () => {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="lg:hidden overflow-hidden bg-primary/95 border-t border-secondary backdrop-blur-md"
+            className="xl:hidden overflow-hidden bg-primary/95 border-t border-secondary backdrop-blur-md"
           >
             <nav className="flex flex-col text-center">
               <MobileNavLink href="#about" onClick={closeMenu}>About</MobileNavLink>
               <MobileNavLink href="#experience" onClick={closeMenu}>Experience</MobileNavLink>
-              <MobileNavLink href="#clients" onClick={closeMenu}>Clients</MobileNavLink>
               <MobileNavLink href="#skills" onClick={closeMenu}>Skills</MobileNavLink>
+              <MobileNavLink href="#case-studies" onClick={closeMenu}>Case studies</MobileNavLink>
               <MobileNavLink href="#projects" onClick={closeMenu}>Projects</MobileNavLink>
               <MobileNavLink href="#certifications" onClick={closeMenu}>Certifications</MobileNavLink>
               <MobileNavLink href="#education" onClick={closeMenu}>Education</MobileNavLink>

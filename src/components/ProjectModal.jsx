@@ -11,6 +11,7 @@ import React, { useCallback, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import useOverlayLock from '../lib/useOverlayLock';
+import useCinematic from '../lib/useCinematic';
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
@@ -35,6 +36,7 @@ const Bullets = ({ items }) => (
 
 export default function ProjectModal({ project, onClose }) {
   const reduce = useReducedMotion();
+  const cinematic = useCinematic();
   const panelRef = useRef(null);
   const closeRef = useRef(null);
   const open = Boolean(project);
@@ -105,10 +107,12 @@ export default function ProjectModal({ project, onClose }) {
             aria-labelledby={titleId}
             data-lenis-prevent
             className="relative w-full sm:max-w-2xl max-h-[88vh] overflow-y-auto bg-secondary border border-line/15 rounded-t-3xl sm:rounded-3xl shadow-2xl"
-            initial={reduce ? { opacity: 0 } : { y: 40, opacity: 0, scale: 0.98 }}
-            animate={reduce ? { opacity: 1 } : { y: 0, opacity: 1, scale: 1 }}
-            exit={reduce ? { opacity: 0 } : { y: 40, opacity: 0, scale: 0.98 }}
-            transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 320, damping: 30 }}
+            // Cinematic mode: the panel pushes in from a distance and pulls back
+            // out on close. Normal mode slides up. Reduced motion: plain fade.
+            initial={reduce ? { opacity: 0 } : cinematic ? { opacity: 0, scale: 0.6 } : { y: 40, opacity: 0, scale: 0.98 }}
+            animate={reduce ? { opacity: 1 } : cinematic ? { opacity: 1, scale: 1 } : { y: 0, opacity: 1, scale: 1 }}
+            exit={reduce ? { opacity: 0 } : cinematic ? { opacity: 0, scale: 0.75 } : { y: 40, opacity: 0, scale: 0.98 }}
+            transition={reduce ? { duration: 0 } : cinematic ? { type: 'spring', stiffness: 220, damping: 26 } : { type: 'spring', stiffness: 320, damping: 30 }}
             onMouseDown={(e) => e.stopPropagation()}
             onKeyDown={onKeyDown}
           >

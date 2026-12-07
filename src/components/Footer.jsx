@@ -4,7 +4,6 @@ import { WHATSAPP_URL } from '../lib/whatsapp';
 const NAV_LINKS = [
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
-  { href: '#clients', label: 'Clients' },
   { href: '#skills', label: 'Skills' },
   { href: '#projects', label: 'Projects' },
   { href: '#certifications', label: 'Certifications' },
