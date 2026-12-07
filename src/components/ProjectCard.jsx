@@ -2,14 +2,21 @@
 
 import React from 'react';
 import Tilt from "react-parallax-tilt";
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+import useCinematic from '../lib/useCinematic';
+import useAccent, { accentColor } from '../lib/useAccent';
 
 // headingLevel: cards sit under an h2 section heading normally, but under an
 // extra h3 group heading when the grid is split into client/personal. Passing the
 // level keeps the outline correct instead of making a card a sibling of the group
 // heading that owns it (WCAG 1.3.1).
-const ProjectCard = ({ project, onOpen, headingLevel = 'h3' }) => {
+const ProjectCard = ({ project, onOpen, headingLevel = 'h3', index }) => {
   const Heading = headingLevel;
+  const reduce = useReducedMotion();
+  const cinematic = useCinematic();
+  const fx = cinematic && !reduce;
+  const accent = useAccent(); // re-render when the palette changes
+  const glare = accent && typeof document !== 'undefined' ? accentColor() : '#f5b545';
   const { title, description, tags, imageUrl, liveUrl, liveLabel = 'Live', repoUrl } = project;
   const src = /^https?:/i.test(imageUrl) ? imageUrl : `${import.meta.env.BASE_URL}${imageUrl}`;
 
@@ -22,12 +29,25 @@ const ProjectCard = ({ project, onOpen, headingLevel = 'h3' }) => {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 30 },
-        show: { opacity: 1, y: 0 }
+        hidden: cinematic ? { opacity: 0, scale: 0.92 } : { opacity: 0, y: 30 },
+        show: cinematic ? { opacity: 1, scale: 1 } : { opacity: 1, y: 0 }
       }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
     >
-      <Tilt tiltMaxAngleX={6} tiltMaxAngleY={6} glareEnable={false} className="h-full">
+      {/* Gentle tilt in normal mode; stronger 3D tilt with a gold glare in
+          cinematic mode. Off under reduced motion. */}
+      <Tilt
+        tiltEnable={!reduce}
+        tiltMaxAngleX={fx ? 10 : 6}
+        tiltMaxAngleY={fx ? 10 : 6}
+        perspective={900}
+        glareEnable={fx}
+        glareMaxOpacity={0.18}
+        glareColor={glare}
+        glarePosition="all"
+        glareBorderRadius="1.25rem"
+        className="h-full"
+      >
         <div className="card h-full flex flex-col overflow-hidden group">
           {/* aspect-[2/1], not a fixed height: the covers are authored at 1200x600,
               so a 2:1 slot shows them whole at every width. A pixel height cannot
@@ -47,7 +67,28 @@ const ProjectCard = ({ project, onOpen, headingLevel = 'h3' }) => {
               height="600"
               className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
             />
+            {/* Wipe reveal (both modes; off under reduced motion): a panel slides
+                off the image. Not a clip-path on the image itself: a fully clipped
+                lazy image never counts as on screen, so it never loaded. */}
+            {!reduce && (
+              <motion.div
+                aria-hidden="true"
+                className="absolute inset-0 z-[1] origin-right bg-secondary"
+                initial={{ scaleX: 1 }}
+                whileInView={{ scaleX: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: fx ? 1.1 : 0.8, ease: [0.76, 0, 0.24, 1] }}
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-60" />
+            {index != null && (
+              <span
+                aria-hidden="true"
+                className="chapter-outline absolute bottom-1 left-4 text-6xl md:text-7xl font-extrabold leading-none tracking-tightest tabular-nums"
+              >
+                {String(index).padStart(2, '0')}
+              </span>
+            )}
           </div>
           <div className="p-6 flex flex-col flex-grow">
             <Heading className="text-xl font-bold text-light-gray mb-2 group-hover:text-accent transition-colors">{title}</Heading>
