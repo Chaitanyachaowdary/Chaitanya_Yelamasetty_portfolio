@@ -9,21 +9,24 @@
      Every value here is checked against WCAG AA in both directions. */
   :root,
   :root[data-theme='dark'] {
-    --c-primary: 11 17 32; /* page background */
-    --c-secondary: 22 30 46; /* cards */
-    --c-surface: 28 38 56;
-    --c-accent: 56 189 248;
-    --c-accent-hover: 14 165 233;
-    --c-text: 241 245 249; /* primary text  — 17.19:1 on page bg */
-    --c-muted: 148 163 184; /* secondary text —  7.34:1 on page bg */
-    --c-dark: 2 6 23;
+    /* Warm "ember" film palette. Contrast on page bg / cards (WCAG AA 4.5:1):
+       text 17.5 / 16.3, muted 7.6 / 7.0, gold 11.0 / 10.2, ember 7.7 / 7.1. */
+    --c-primary: 10 9 8; /* page background, near-black warm */
+    --c-secondary: 22 19 16; /* cards */
+    --c-surface: 30 26 22;
+    --c-accent: 245 181 69; /* gold */
+    --c-accent-hover: 255 122 61; /* ember */
+    --c-accent-2: 255 122 61; /* second glow colour for gradients */
+    --c-text: 245 240 232;
+    --c-muted: 168 158 145;
+    --c-dark: 4 3 2;
     --c-line: 255 255 255; /* hairline borders, used at low alpha */
     --c-elevated: 255 255 255; /* faint raised fills, used at low alpha */
-    --c-code-bg: 15 23 41;
-    /* gradient-text ramp: near-white -> sky -> indigo, for a dark page */
-    --g-1: #f1f5f9;
-    --g-2: #38bdf8;
-    --g-3: #818cf8;
+    --c-code-bg: 18 16 13;
+    /* gradient-text ramp: warm white -> gold -> ember, for a dark page */
+    --g-1: #fff4e0;
+    --g-2: #f5b545;
+    --g-3: #ff7a3d;
     color-scheme: dark;
   }
 
@@ -35,8 +38,9 @@
     --c-primary: 250 249 247; /* warm paper */
     --c-secondary: 255 255 255;
     --c-surface: 245 243 240;
-    --c-accent: 3 105 161; /* darkened so it clears 4.5:1 on white */
-    --c-accent-hover: 7 89 133;
+    --c-accent: 154 74 6; /* dark amber: 5.95:1 on paper, 6.26:1 on white */
+    --c-accent-hover: 124 58 5; /* 8.1:1 */
+    --c-accent-2: 180 50 30;
     --c-text: 28 26 23; /* warm ink — 16.50:1 on page bg */
     --c-muted: 87 83 78; /*            —  7.25:1 on page bg */
     --c-dark: 231 229 225;
@@ -45,16 +49,22 @@
     --c-code-bg: 245 243 240;
     /* darkened ramp so headings stay legible on a light page */
     --g-1: #1c1a17;
-    --g-2: #0369a1;
-    --g-3: #4338ca;
+    --g-2: #9a4a06;
+    --g-3: #b4321e; /* 5.84:1 on paper */
     color-scheme: light;
   }
 
   html {
     scroll-behavior: smooth;
+    /* Also clip at the root: body alone left a 1.5px sideways scroll from the
+       100vw bands. clip keeps position: sticky working. */
+    overflow-x: clip;
   }
   body {
     @apply bg-primary text-light-gray antialiased;
+    /* Full-bleed chapter bands use 100vw, which includes the scrollbar width.
+       clip (not hidden) so position: sticky in ZoomScene keeps working. */
+    overflow-x: clip;
     /* No colour transition here. When the transitioned property resolves through
        a custom property, changing that variable does not reliably restart the
        transition — body kept painting the previous theme's background while
@@ -107,7 +117,7 @@
 
 /* Animated gradient text — flowing aurora */
 /* Gradient text is driven by CSS variables so it can be re-tuned per theme.
-   The dark-theme ramp runs through near-white and sky-400; on a light page that
+   The dark-theme ramp runs through warm white and gold; on a light page that
    same ramp is almost invisible, and because the fill is transparent with
    background-clip:text, automated contrast checkers cannot see the problem —
    axe reported zero violations while the surname was unreadable. */
@@ -149,6 +159,84 @@
   box-shadow: 0 0 0 1px rgb(var(--c-accent) / 0.1), 0 8px 30px -10px rgb(var(--c-accent) / 0.35);
 }
 
+/* Accent palettes (PalettePicker). Gold is the default above. Text contrast,
+   accent on page / card / surface (and page text on accent buttons):
+   crimson  dark 6.37 / 5.92 / 5.53   light 5.39 / 5.67 / 5.12
+   cyan     dark 11.1 / 10.3 / 9.64   light 5.89 / 6.20 / 5.60
+   violet   dark 8.71 / 8.10 / 7.57   light 6.17 / 6.49 / 5.86
+   emerald  dark 11.3 / 10.5 / 9.78   light 5.10 / 5.37 / 4.85
+   butter   dark 16.8 / 15.6 / 14.6   light 6.13 / 6.45 / 5.82 (from sskd.tech) */
+:root:not([data-theme='light'])[data-accent='crimson'] { --c-accent: 255 84 104; --c-accent-hover: 255 138 61; --c-accent-2: 255 138 61; --g-1: #fff0f2; --g-2: #ff5468; --g-3: #ff8a3d; }
+:root[data-theme='light'][data-accent='crimson'] { --c-accent: 200 30 58; --c-accent-hover: 156 16 40; --c-accent-2: 156 16 40; --g-2: #c81e3a; --g-3: #9c1028; }
+:root:not([data-theme='light'])[data-accent='cyan'] { --c-accent: 63 210 242; --c-accent-hover: 79 125 255; --c-accent-2: 79 125 255; --g-1: #eafcff; --g-2: #3fd2f2; --g-3: #4f7dff; }
+:root[data-theme='light'][data-accent='cyan'] { --c-accent: 11 106 128; --c-accent-hover: 8 83 106; --c-accent-2: 8 83 106; --g-2: #0b6a80; --g-3: #08536a; }
+:root:not([data-theme='light'])[data-accent='violet'] { --c-accent: 182 156 255; --c-accent-hover: 255 106 213; --c-accent-2: 255 106 213; --g-1: #f4f0ff; --g-2: #b69cff; --g-3: #ff6ad5; }
+:root[data-theme='light'][data-accent='violet'] { --c-accent: 106 63 208; --c-accent-hover: 82 40 176; --c-accent-2: 82 40 176; --g-2: #6a3fd0; --g-3: #5228b0; }
+:root:not([data-theme='light'])[data-accent='emerald'] { --c-accent: 61 220 151; --c-accent-hover: 182 230 90; --c-accent-2: 182 230 90; --g-1: #ecfff6; --g-2: #3ddc97; --g-3: #b6e65a; }
+:root:not([data-theme='light'])[data-accent='butter'] { --c-accent: 255 236 153; --c-accent-hover: 245 197 66; --c-accent-2: 245 197 66; --g-1: #fffbe6; --g-2: #ffec99; --g-3: #f5c542; }
+:root[data-theme='light'][data-accent='butter'] { --c-accent: 122 89 0; --c-accent-hover: 92 67 0; --c-accent-2: 92 67 0; --g-2: #7a5900; --g-3: #5c4300; }
+:root[data-theme='light'][data-accent='emerald'] { --c-accent: 11 122 79; --c-accent-hover: 8 96 62; --c-accent-2: 8 96 62; --g-2: #0b7a4f; --g-3: #08603e; }
+
+/* View transitions for theme and colour switches: the new look spreads out
+   in a circle (viewTransition.js); turn off the default cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Glowing key words in the statement (cinematic mode). */
+.glow-text { text-shadow: 0 0 28px rgb(var(--c-accent) / 0.55); }
+
+/* Ghost word behind section headings: hollow outline, very faint. */
+.ghost-word {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(var(--c-accent) / 0.16);
+}
+@supports not (-webkit-text-stroke: 1px black) {
+  .ghost-word { color: rgb(var(--c-accent) / 0.06); }
+}
+
+/* Slice corner (borrowed from the Incluzza design system): one corner
+   grows on hover or keyboard focus, as the card's signature interaction. */
+.slice-corner {
+  transition: border-top-left-radius 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.slice-corner:hover,
+.slice-corner:focus-within {
+  border-top-left-radius: 3.5rem;
+}
+
+/* Two-tone focus ring: a dark outline plus a gold halo, visible on both
+   themes and on photos (also from the Incluzza system). */
+:where(a, button, [tabindex]:not([tabindex="-1"]), input, textarea, select, summary):focus-visible {
+  outline: 3px solid rgb(var(--c-text));
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px rgb(var(--c-accent) / 0.55);
+}
+
+/* Skill marquee bands */
+.marquee-track { animation: marquee 48s linear infinite; }
+.marquee-reverse { animation-direction: reverse; }
+.marquee-fast .marquee-track { animation-duration: 30s; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* Film grain (cinematic mode only): a static SVG noise layer, never animated. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme='light'] .grain { opacity: 0.04; }
+
 /* Premium card surface used across the redesign */
 .card {
   position: relative;
@@ -173,7 +261,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.14), transparent 65%);
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--c-accent) / 0.14), transparent 65%);
   opacity: 0;
   transition: opacity 0.35s ease;
   pointer-events: none;
@@ -243,4 +331,62 @@
 @keyframes aurora-c {
   0%, 100% { transform: translate3d(0, 0, 0) scale(0.98); }
   50%      { transform: translate3d(5%, -7%, 0) scale(1.1); }
+}
+
+/* Outlined half of the giant chapter word (src/components/Chapter.jsx).
+   Decorative and aria-hidden, so the stroke only needs 3:1 as a graphic. */
+.chapter-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px rgb(var(--c-accent));
+}
+@supports not (-webkit-text-stroke: 1px black) {
+  .chapter-outline { color: rgb(var(--c-accent)); }
+}
+
+/* Frosted glass: a light top edge for depth, and solid fallbacks where blur is
+   unsupported or the user asked for less transparency (text must stay readable
+   whatever sits behind the panel). */
+.card {
+  box-shadow: inset 0 1px 0 rgb(var(--c-line) / 0.08);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .card { background: rgb(var(--c-secondary)); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .card {
+    background: rgb(var(--c-secondary));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Film vignette: darkens the frame edges. Static, decorative, never animated. */
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: -1; /* above the StarField (also -1, earlier in the DOM), below all text */
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(var(--c-dark) / 0.55) 100%);
+}
+:root[data-theme='light'] .vignette { display: none; }
+
+
+/* Code-style colours (CodeCard syntax, AskMe notice). Pale shades on the dark
+   theme, deep shades on the light theme so both pass 4.5:1. */
+.code-k { color: #c4b5fd; }
+.code-s { color: #6ee7b7; }
+.code-b { color: #fcd34d; }
+:root[data-theme='light'] .code-k { color: #6d28d9; }
+:root[data-theme='light'] .code-s { color: #047857; }
+:root[data-theme='light'] .code-b { color: #92400e; }
+
+/* Skill logos: many brand marks are black (AWS wordmark, Next.js, Express,
+   Railway) and vanish on the dark cards, so in dark theme they sit on a
+   small light tile. */
+:root:not([data-theme='light']) .skill-icon {
+  background: rgb(255 255 255 / 0.92);
+  border-radius: 6px;
+  padding: 2px;
 }

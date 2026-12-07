@@ -14,10 +14,12 @@ const SkillBadge = ({ skill, index }) => {
       transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.3) }}
       whileHover={{ y: -3 }}
     >
+      {/* Decorative: the name is printed next to it, so alt="" avoids
+          screen readers reading every skill twice. */}
       <img
         src={imageUrl}
-        alt={name}
-        className="w-7 h-7 object-contain"
+        alt=""
+        className="skill-icon w-7 h-7 object-contain"
         loading="lazy"
       />
       <span className="font-medium text-light-gray text-sm">{name}</span>

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { accentColor } from '../lib/useAccent';
 
 // Lightweight canvas starfield — replaces the heavy three.js background.
 // ~3KB, slow drift + subtle twinkle, reduced-motion aware, pauses when hidden.
@@ -11,6 +12,10 @@ const StarField = () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let w, h, dpr, stars, raf;
+    // Accent stars follow the chosen palette and theme.
+    let starAccent = accentColor();
+    const mo = new MutationObserver(() => { starAccent = accentColor(); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-accent', 'data-theme'] });
 
     const build = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -37,7 +42,7 @@ const StarField = () => {
       for (const s of stars) {
         const twinkle = reduced ? s.a : s.a + Math.sin(t * s.tw + s.tp) * 0.25;
         ctx.globalAlpha = Math.max(0.05, Math.min(1, twinkle));
-        ctx.fillStyle = s.accent ? '#38bdf8' : '#cdd9ef';
+        ctx.fillStyle = s.accent ? starAccent : '#efe3cf';
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
@@ -62,6 +67,7 @@ const StarField = () => {
     document.addEventListener('visibilitychange', onVis);
 
     return () => {
+      mo.disconnect();
       stop();
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVis);
@@ -74,7 +80,7 @@ const StarField = () => {
       {/* subtle aurora wash for depth */}
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(900px circle at 75% 15%, rgba(56,189,248,0.06), transparent 55%), radial-gradient(700px circle at 10% 80%, rgba(99,102,241,0.05), transparent 55%)' }}
+        style={{ background: 'radial-gradient(900px circle at 75% 15%, rgb(var(--c-accent)/0.06), transparent 55%), radial-gradient(700px circle at 10% 80%, rgb(var(--c-accent-2)/0.05), transparent 55%)' }}
       />
     </div>
   );

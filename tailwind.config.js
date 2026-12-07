@@ -15,6 +15,7 @@ export default {
         surface: "rgb(var(--c-surface) / <alpha-value>)",
         accent: "rgb(var(--c-accent) / <alpha-value>)",
         "accent-hover": "rgb(var(--c-accent-hover) / <alpha-value>)",
+        accent2: "rgb(var(--c-accent-2) / <alpha-value>)",
         "light-gray": "rgb(var(--c-text) / <alpha-value>)",
         "medium-gray": "rgb(var(--c-muted) / <alpha-value>)",
         dark: "rgb(var(--c-dark) / <alpha-value>)",

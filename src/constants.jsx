@@ -7,8 +7,7 @@ export const SKILLS = {
     { name: 'Java', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg' },
     { name: 'Python', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
     { name: 'JavaScript', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
-    { name: 'TypeScript', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
-    { name: 'Kotlin', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg' }
+    { name: 'TypeScript', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' }
   ],
   frontend: [
     { name: 'React.js', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
@@ -26,27 +25,30 @@ export const SKILLS = {
     { name: 'NestJS', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg' },
     { name: 'Zod', imageUrl: 'https://cdn.simpleicons.org/zod' },
     { name: 'Spring Boot', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg' },
-    { name: 'Hibernate', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/hibernate/hibernate-original.svg' },
     { name: 'FastAPI', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg' },
     { name: 'Flask', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg' },
+    { name: 'Auth.js', imageUrl: '/icons/key.svg' },
+    { name: 'BullMQ', imageUrl: '/icons/queue.svg' },
     { name: 'Express', imageUrl: 'https://cdn.simpleicons.org/express' },
     { name: 'REST APIs', imageUrl: 'https://cdn-icons-png.flaticon.com/512/8297/8297437.png' }, // Icon for API
-    { name: 'NATS', imageUrl: 'https://cdn.simpleicons.org/natsdotio' },
-    { name: 'Maven', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg' }
+    { name: 'NATS', imageUrl: 'https://cdn.simpleicons.org/natsdotio' }
   ],
   database: [
     { name: 'PostgreSQL', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
+    { name: 'Prisma', imageUrl: 'https://cdn.simpleicons.org/prisma' },
     { name: 'Drizzle ORM', imageUrl: 'https://cdn.simpleicons.org/drizzle' },
     { name: 'Redis', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg' },
     { name: 'MySQL', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' },
     { name: 'MongoDB', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' }
   ],
   cloud: [
-    { name: 'AWS', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg' },
+    // Pinned to devicon v2.16.0: the unversioned AWS path now returns 403.
+    { name: 'AWS', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg' },
+    { name: 'Amazon S3', imageUrl: '/icons/bucket.svg' },
+    { name: 'Vercel', imageUrl: 'https://cdn.simpleicons.org/vercel' },
     { name: 'Cloudflare', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg' },
     { name: 'Railway', imageUrl: 'https://cdn.simpleicons.org/railway' },
     { name: 'Coolify', imageUrl: 'https://cdn.simpleicons.org/coolify' },
-    { name: 'Hostinger', imageUrl: 'https://cdn.simpleicons.org/hostinger' },
     { name: 'Nginx', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg' }
   ],
   tools: [
@@ -56,7 +58,6 @@ export const SKILLS = {
     { name: 'Tauri', imageUrl: 'https://cdn.simpleicons.org/tauri' },
     { name: 'Postman', imageUrl: 'https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg' },
     { name: 'VS Code', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg' },
-    { name: 'Eclipse', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/eclipse/eclipse-original.svg' },
     { name: 'IntelliJ', imageUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/intellij/intellij-original.svg' }
   ],
   'testing & accessibility': [
@@ -72,12 +73,20 @@ export const EXPERIENCE = [
     role: 'Full Stack & DevOps Engineer',
     company: 'CodeSage India Pvt Ltd',
     logoUrl: 'companies/codesage.png',
-    accent: 'from-purple-500 to-indigo-500',
+    accent: 'from-accent2 to-accent2',
     period: 'Feb 2026 – Present',
+    // The client this role delivers for (replaces the old one-card Clients section).
+    client: {
+      name: 'EnAble India',
+      project: 'MEL Platform — Monitoring, Evaluation & Learning (GarvSe programme)',
+      logoUrl: 'clients/enable-india.png',
+      url: 'https://enableindia.org/',
+    },
     description: [
-      'Building full-stack features for GarvSe 2.0 — React 19, Vite and TypeScript on the front end, Node.js + Hono services on the back end — for a platform now used across 45 centres in 10 states and 2 union territories.',
+      'Building full-stack features for GarvSe 2.0 — React 19, Vite, TypeScript, TanStack Router and shadcn/ui on the front end, Node.js + Hono services on the back end — for a platform now used across 45 centres in 10 states and 2 union territories.',
       'Treating accessibility as a build requirement rather than a final pass: WCAG 2.2 AA from the first sprint, verified with NVDA and TalkBack, because many of the field officers who use the platform daily are blind.',
-      'Designing type-safe PostgreSQL data access with Drizzle ORM and Zod, plus S3 document storage behind access-control middleware, real-time updates over SSE, and BullMQ/Redis background jobs.',
+      'Designing type-safe PostgreSQL data access with Drizzle ORM and Zod, plus S3 document storage behind access-control middleware, real-time updates with PostgreSQL LISTEN/NOTIFY over SSE, and BullMQ/Redis background jobs.',
+      'Building production-grade sign-in (OTP, account lockout, JWT) with strong automated test coverage, and integrating the Encludo accessibility widget so it survives client-side route changes.',
       'Shipping offline-first desktop and Android builds with Tauri, including a local mirror and a sync queue so centres with unreliable connectivity can keep working.',
       'Owning the migration from the legacy system into production and the release engineering behind it — CI, Docker on EC2, and staging and production deployments.',
       'Taking features through client UAT and live demo sessions with end users, then turning the feedback into fixes.',
@@ -88,7 +97,7 @@ export const EXPERIENCE = [
     role: 'Java Full Stack Intern',
     company: 'TAP Academy',
     logoUrl: 'companies/tap-academy.png',
-    accent: 'from-orange-500 to-amber-500',
+    accent: 'from-accent2 to-accent',
     period: 'May 2025 – Dec 2025',
     description: [
       'Completed intensive hands-on training in Java Full Stack Web Development.',
@@ -100,27 +109,6 @@ export const EXPERIENCE = [
   }
 ];
 
-
-export const CLIENT_WORK = [
-  {
-    client: 'EnAble India',
-    initial: 'E',
-    accent: 'from-sky-500 to-cyan-400',
-    logoUrl: 'clients/enable-india.png',
-    project: 'MEL Platform — Monitoring, Evaluation & Learning (GarvSe programme)',
-    role: 'Full Stack Developer',
-    period: 'Feb 2026 – Present',
-    deliverables: [
-      'Building lightweight, type-safe REST APIs with Node.js + Hono and Zod validation, backed by PostgreSQL 17 (Dockerized on EC2) and Drizzle ORM for fully type-safe data access.',
-      'Architected real-time updates with PostgreSQL LISTEN/NOTIFY over Hono SSE, Amazon S3 file storage with access-control middleware, and background jobs via BullMQ + Redis + pg_cron.',
-      'Building the React 19 + Vite + TypeScript front end with shadcn/ui, Tailwind CSS, and TanStack Router; production-grade auth (OTP, lockout, JWT) with strong automated test coverage.',
-      'Building to WCAG 2.2 AA from the first sprint and verifying with NVDA and TalkBack — many of the officers who run the programme are blind — and integrating the Encludo accessibility widget so it survives client-side route changes.',
-      'Delivering offline-first desktop and Android builds with Tauri, running the production migration from the legacy GarvSe system, and maintaining the CI and deployment pipeline for staging and production releases.',
-    ],
-    stack: ['React 19', 'Vite', 'TypeScript', 'TanStack Router', 'shadcn/ui', 'Node.js', 'Hono', 'Zod', 'Drizzle ORM', 'PostgreSQL 17', 'Redis', 'BullMQ', 'Amazon S3', 'Docker', 'EC2', 'Tauri', 'GitHub Actions', 'WCAG 2.2 AA'],
-    websiteUrl: 'https://enableindia.org/',
-  },
-];
 
 export const PROJECT_CATEGORIES = ['All', 'Full-stack', 'Frontend', 'AI', 'Mobile'];
 
@@ -196,6 +184,34 @@ export const PROJECTS = [
     liveLabel: 'Open live app',
   },
   {
+    title: 'Blimey 2.0 — Accessible E-learning Platform',
+    kind: 'client',
+    takeover: true, // built by a vendor; not counted as a project he shipped
+    description: 'EnAble India’s e-learning platform for people with visual impairment: a Tauri desktop app for Windows and Mac where learners study and authors build courses, iSpell — a spelling course on web, Android and iOS — a NestJS API and a React admin panel. Built by an outside vendor; I am part of the EnAble India team taking the platform over.',
+    tags: ['Tauri', 'React', 'TypeScript', 'NestJS', 'PostgreSQL', 'NATS', 'Android', 'iOS', 'Accessibility'],
+    category: 'Full-stack',
+    imageUrl: 'blimey.webp',
+    details: {
+      period: 'Nov 2026 – Present',
+      role: 'Part of the EnAble India team taking over the platform from the vendor that built it.',
+      problem:
+        'A platform built by an outside team has to move to the in-house team without losing what the builders know, while learners who rely on screen readers keep using it.',
+      built: [
+        'Ran the handover through recorded knowledge-transfer sessions with the vendor team, covering the backend, the desktop app, Mac and iOS builds, and deployment.',
+        'Set up every app locally: the NestJS API with PostgreSQL and NATS, the Tauri desktop app and the React admin panel.',
+        'Reviewed the code role by role (learner, course author, reviewer, content admin and admin) and documented how each workflow runs today.',
+        'Wrote the handover record: known issues, open questions and test scenarios for the team.',
+      ],
+      facts: [
+        { label: 'Users', value: 'Learners with visual impairment' },
+        { label: 'Apps', value: 'Desktop, web, Android, iOS' },
+        { label: 'Stack', value: 'Tauri · NestJS · Postgres' },
+        { label: 'Stage', value: 'Handover to in-house team' },
+      ],
+      note: 'Client project built by a vendor team, not by me. My work is the takeover. The source is private.',
+    },
+  },
+  {
     title: 'GarvSe 1.0 — Centre Data Management',
     kind: 'client',
     description: 'The production system the programme ran on before 2.0. Added password and email-OTP login, user block and unblock with duplicate detection, pagination and search across every module, and the OpunSeva partner API for external candidate data. Sole maintainer of the reports service, and ran the staging and production deployments.',
@@ -223,6 +239,38 @@ export const PROJECTS = [
     },
     liveUrl: 'https://stage.garvse.org/',
     liveLabel: 'Open app',
+  },
+  {
+    title: 'Kaamio — Job Portal',
+    kind: 'personal',
+    description: 'An India-first job platform I am building and running on my own: candidates search jobs, build resumes with AI, track applications and message recruiters; recruiters set up a company page, search candidates and add screening questions. Email-OTP sign-in, 11 languages, and font, contrast and dyslexia modes. Live on my own domain.',
+    tags: ['Next.js 15', 'React 19', 'TypeScript', 'Prisma', 'PostgreSQL', 'Auth.js', 'next-intl', 'Vitest', 'Playwright', 'Vercel'],
+    category: 'Full-stack',
+    imageUrl: 'kaamio.webp',
+    details: {
+      period: '2026 – Present',
+      role: 'Solo: product, design, code, hosting and releases.',
+      problem:
+        'Job portals in India are built for one language and for people who see the screen well. Kaamio is built for many languages and for accessibility from the start, on a hosting budget of a few thousand rupees a year.',
+      built: [
+        'Next.js 15 and React 19 in a monorepo (web app plus shared database and types packages), with Prisma on Neon Postgres.',
+        'Candidate side: job search with filters, skill-based job suggestions, saved jobs, application tracking, and resume upload with an AI resume and profile builder.',
+        'Recruiter side: company account with a branding page, candidate and resume search, screening questions, and messaging with candidates.',
+        'Email-OTP sign-up and sign-in with Auth.js, file uploads on Cloudflare R2 and email through Resend.',
+        'Eleven interface languages with next-intl, plus font size, contrast and dyslexia-friendly modes.',
+        'Tested with Vitest and Playwright end-to-end runs in CI; hosted on Vercel.',
+      ],
+      facts: [
+        { label: 'Framework', value: 'Next.js 15' },
+        { label: 'Database', value: 'Postgres (Neon)' },
+        { label: 'Languages', value: '11' },
+        { label: 'Sign-in', value: 'Email OTP' },
+        { label: 'Hosting', value: 'Vercel + R2' },
+        { label: 'Type', value: 'Personal product' },
+      ],
+      note: 'The source is private. The live site is open to try.',
+    },
+    liveUrl: 'https://kaamio.veltore.co.in',
   },
   {
     title: 'EnableU — Accessibility-First Learning Platform',
@@ -413,6 +461,8 @@ export const PROJECTS = [
   {
     title: 'WhatsApp Clone',
     kind: 'personal',
+    // Practice clone: listed in the Archive table, not the main grid.
+    archive: true,
     description: 'Real-time chat application with one-to-one messaging, WhatsApp-inspired responsive UI, and persistent data storage. Deployed using Vercel for seamless accessibility.',
     tags: ['React', 'Tailwind', 'Node.js', 'Socket.io', 'JSON Server', 'Vercel'],
     category: 'Full-stack',
@@ -439,6 +489,8 @@ export const PROJECTS = [
   {
     title: 'Design Declares Clone',
     kind: 'personal',
+    // Practice clone: listed in the Archive table, not the main grid.
+    archive: true,
     description: 'Built a fully responsive, pixel-perfect clone of the Design Declares website. Implemented scroll-triggered animations, sticky bottom navigation, and smooth user interactions. Deployed on Vercel.',
     tags: ['React.js', 'Tailwind CSS', 'Vercel'],
     category: 'Frontend',
@@ -567,6 +619,8 @@ export const PROJECTS = [
   {
     title: 'ChatGPT Clone',
     kind: 'personal',
+    // Practice clone: listed in the Archive table, not the main grid.
+    archive: true,
     description: 'A powerful AI chat application powered by the OpenAI API. Features real-time conversation, code highlighting, and a responsive UI mimicking the original ChatGPT experience.',
     tags: ['React', 'OpenAI API', 'Node.js', 'Tailwind CSS'],
     category: 'AI',
@@ -590,6 +644,107 @@ export const PROJECTS = [
     liveUrl: 'https://drive.google.com/file/d/14ihb6-vbyO-imzH3KekO_e4xChCEclSG/view',
     liveLabel: 'Demo Video',
     repoUrl: 'https://github.com/Chaitanyachaowdary/ChatWIthAI',
+  },
+];
+
+// Deep case studies. Every fact here comes from the matching PROJECTS entry
+// (matched by `project` title); nothing is added that is not stated there.
+export const CASE_STUDIES = [
+  {
+    id: 'garvse',
+    project: 'GarvSe 2.0 — Accessibility-First Livelihood Platform',
+    headline: 'A platform blind field officers run every day, online or not.',
+    role: 'Full-stack development, DevOps and releases, working directly with the client through UAT.',
+    challenge:
+      'EnAble India runs a livelihood programme for people with disabilities. Field officers record every candidate, training batch and job settlement, and many of them are blind.',
+    constraints: [
+      'Operable by screen reader and keyboard from the first screen.',
+      'Keeps working in centres where the connection drops.',
+      'Replaces a live system without losing its data.',
+    ],
+    decisions: [
+      'WCAG 2.2 AA from the first sprint, tested with NVDA and TalkBack.',
+      'Offline-first desktop and Android builds with Tauri: a local mirror and a sync queue.',
+      'Real-time updates with PostgreSQL LISTEN/NOTIFY over server-sent events.',
+      'A data migration reproducible in one command.',
+    ],
+    outcomes: [
+      { value: '45', label: 'centres' },
+      { value: '10 + 2', label: 'states and UTs' },
+      { value: '0', label: 'errors at migration go-live' },
+      { value: '3', label: 'platforms: web, desktop, Android' },
+    ],
+  },
+  {
+    id: 'encludo',
+    project: 'Encludo — Accessibility Widget',
+    headline: 'One script tag that gives any website the controls its visitors need.',
+    role: 'Backend, dashboard, widget and deployment pipeline, as part of the Purple Aware Technologies team.',
+    challenge:
+      'Most websites are not usable by people with disabilities, and retrofitting each one is slow and expensive.',
+    constraints: [
+      'Drops into any site with one script tag.',
+      'Under 50 KB gzipped, with no third-party tracking.',
+      'Survives client-side route changes in single-page apps.',
+    ],
+    decisions: [
+      'A monorepo with three deployables: Express API, React admin dashboard and the widget.',
+      'Moved from Railway to self-hosted Coolify, to cut cost and keep data on our own server.',
+      'Releases ship only on request, after the full CI gate and a smoke test.',
+      'SPA-safe re-binding, first proven inside GarvSe 2.0.',
+    ],
+    outcomes: [
+      { value: '1', label: 'script tag to install' },
+      { value: '<50 KB', label: 'gzipped' },
+      { value: '20', label: 'languages' },
+      { value: 'AA', label: 'WCAG 2.2 level targeted' },
+    ],
+  },
+  {
+    id: 'kaamio',
+    project: 'Kaamio — Job Portal',
+    headline: 'A job portal in eleven languages, run by one person on a tiny budget.',
+    role: 'Solo: product, design, code, hosting and releases.',
+    challenge:
+      'Most Indian job portals work in one language and assume good eyesight. Kaamio had to serve candidates and recruiters in their own language, stay accessible, and still run on a hosting budget of a few thousand rupees a year.',
+    constraints: [
+      'Hosting budget capped at about ₹2,000–3,000 a year.',
+      'Every screen in 11 languages, with accessibility modes built in.',
+      'One developer for product, code, hosting and releases.',
+    ],
+    decisions: [
+      'Serverless stack instead of a VPS: Vercel for the app, Neon for Postgres, Cloudflare R2 for files. The free VPS route was dropped when no capacity was available.',
+      'Email OTP for sign-up, sign-in and password reset, sent through Resend; phone OTP stays off behind a flag.',
+      'next-intl for 11 languages from the start, with a check that keeps every locale file complete.',
+      'A monorepo with shared database and type packages, so the web app and its data layer stay in step.',
+    ],
+    outcomes: [
+      { value: '11', label: 'interface languages' },
+      { value: '1', label: 'person, idea to production' },
+      { value: 'Live', label: 'on kaamio.veltore.co.in' },
+    ],
+  },
+  {
+    id: 'enableu',
+    project: 'EnableU — Accessibility-First Learning Platform',
+    headline: 'A course where accessibility is the product, not a settings page.',
+    role: 'Designed and built the whole platform: client, both backends and the docs.',
+    challenge:
+      'Most e-learning platforms hide accessibility in a settings page. A learner with dyslexia or low vision should use the same course as everyone else.',
+    constraints: [
+      'Reading aids, contrast modes and keyboard paths always available.',
+      'Full auth, quizzes, progress and an admin area.',
+    ],
+    decisions: [
+      'An always-on accessibility layer: dyslexia-friendly type, reading guide, AA-contrast themes, reduced motion.',
+      'Two backends split by concern: Node for quiz, progress and leaderboard; Python for auth, admin and gamification.',
+      'Seven architecture and security guides.',
+    ],
+    outcomes: [
+      { value: '127', label: 'source files' },
+      { value: '2', label: 'backends: Node + Python' },
+      { value: '7', label: 'architecture guides' },
+    ],
   },
 ];
 

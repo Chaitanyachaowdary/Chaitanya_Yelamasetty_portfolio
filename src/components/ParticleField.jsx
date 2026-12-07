@@ -20,12 +20,12 @@ const BLOBS = [
   },
   {
     className: 'right-[-15%] top-[10%] h-[60vw] w-[60vw] sm:h-[40rem] sm:w-[40rem]',
-    color: 'rgba(139, 92, 246, 0.18)',
+    color: 'rgb(var(--c-accent-2)/0.16)',
     animation: 'aurora-b 32s ease-in-out infinite',
   },
   {
     className: 'left-[20%] bottom-[-25%] h-[55vw] w-[55vw] sm:h-[34rem] sm:w-[34rem]',
-    color: 'rgba(236, 72, 153, 0.12)',
+    color: 'rgb(var(--c-accent-2) / 0.1)',
     animation: 'aurora-c 38s ease-in-out infinite',
   },
 ];

@@ -18,11 +18,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 
-const K = 'text-violet-300'; // keyword
+// Syntax colours are theme-aware classes (index.css): the pale 300 shades
+// failed contrast on the light-theme card.
+const K = 'code-k'; // keyword
 const N = 'text-light-gray'; // identifier
 const P = 'text-accent'; // property
-const S = 'text-emerald-300'; // string
-const B = 'text-amber-300'; // boolean
+const S = 'code-s'; // string
+const B = 'code-b'; // boolean
 const X = 'text-medium-gray'; // punctuation
 const C = 'text-medium-gray'; // comment
 
@@ -30,10 +32,11 @@ const LINES = [
   [['const', K], [' ', X], ['chaitanya', N], [' ', X], ['=', X], [' ', X], ['{', X]],
   [['  role', P], [': ', X], ["'Full Stack & DevOps Engineer'", S], [',', X]],
   [['  company', P], [': ', X], ["'CodeSage India'", S], [',', X]],
-  [['  experience', P], [': ', X], ["'2+ years'", S], [',', X]],
+  [['  experience', P], [': ', X], ["'3 years'", S], [',', X]],
   [['  based', P], [': ', X], ["'Bengaluru, India'", S], [',', X]],
   [['  stack', P], [': ', X], ['[', X], ["'React'", S], [', ', X], ["'TypeScript'", S], [', ', X], ["'Node.js'", S], [', ', X], ["'Postgres'", S], [']', X], [',', X]],
   [['  focus', P], [': ', X], ["'accessibility-first products'", S], [',', X]],
+  [['  owns', P], [': ', X], ['[', X], ["'POC'", S], [', ', X], ["'docs'", S], [', ', X], ["'build'", S], [', ', X], ["'test'", S], [', ', X], ["'deploy'", S], [', ', X], ["'monitor'", S], [']', X], [',', X]],
   [['  shipsToProduction', P], [': ', X], ['true', B], [',', X]],
   [['  openToWork', P], [': ', X], ['true', B], [',', X]],
   [['}', X]],
@@ -43,9 +46,10 @@ const LINES = [
 
 const SPOKEN =
   'Chaitanya Yelamasetty is a Full Stack and DevOps Engineer at CodeSage India, ' +
-  'with 2+ years of experience, based in Bengaluru, India. He works with React, ' +
+  'with 3 years of experience, based in Bengaluru, India. He works with React, ' +
   'TypeScript, Node.js and Postgres, focused on accessibility-first products that ' +
-  'are used daily by field officers who are blind. He ships to production and is open to work.';
+  'are used daily by field officers who are blind. He owns the whole cycle: proof of concept, ' +
+  'docs, build, testing, deployment and monitoring. He ships to production and is open to work.';
 
 const TOTAL_CHARS = LINES.reduce(
   (sum, line) => sum + line.reduce((s, [t]) => s + t.length, 0),
@@ -108,7 +112,7 @@ export default function CodeCard() {
       {/* soft ambient glow, sitting behind the panel */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px rounded-[28px] bg-gradient-to-br from-accent/25 via-transparent to-violet-500/20 blur-lg"
+        className="pointer-events-none absolute -inset-px rounded-[28px] bg-gradient-to-br from-accent/25 via-transparent to-accent2/20 blur-lg"
       />
 
       <div className="relative overflow-hidden rounded-[26px] border border-line/15 bg-elevated/[0.05] backdrop-blur-xl">
@@ -119,10 +123,16 @@ export default function CodeCard() {
         />
 
         <div className="flex items-center justify-between px-6 pt-5 sm:px-8">
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-medium-gray">
-            chaitanya.ts
+          {/* Editor-style tab: window dots and the real file name (not uppercased). */}
+          <span className="inline-flex items-center gap-3">
+            <span aria-hidden="true" className="flex gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+            </span>
+            <span className="font-mono text-[13px] font-semibold text-light-gray">chaitanya.ts</span>
           </span>
-          <span className="inline-flex items-center gap-2 text-[11px] font-medium text-medium-gray">
+          <span className="inline-flex items-center gap-2 text-xs font-medium text-medium-gray">
             <span
               aria-hidden="true"
               className={`h-1.5 w-1.5 rounded-full ${done ? 'bg-emerald-400' : 'bg-accent'}`}
@@ -133,7 +143,8 @@ export default function CodeCard() {
 
         <pre
           aria-hidden="true"
-          className="overflow-x-auto px-6 pb-7 pt-5 text-[13px] leading-[1.9] sm:px-8 sm:text-[14px]"
+          // Wraps instead of scrolling sideways, so long lines stay readable on phones.
+          className="whitespace-pre-wrap break-words px-6 pb-7 pt-5 text-[13px] leading-[1.9] sm:px-8 sm:text-[15px]"
         >
           <code className="font-mono">
             {rendered.map(({ key, parts, empty }) => (

@@ -3,11 +3,18 @@ import { MotionConfig } from 'framer-motion';
 import Header from './components/Header';
 import StarField from './components/StarField';
 import Hero from './components/Hero';
+import ZoomScene from './components/ZoomScene';
+import Chapter from './components/Chapter';
 import About from './components/About';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
-import ClientWork from './components/ClientWork';
 import Projects from './components/Projects';
+import CaseStudies from './components/CaseStudies';
+import HudStrip from './components/HudStrip';
+import Statement from './components/Statement';
+import Marquee from './components/Marquee';
+import Grain from './components/Grain';
+import ShipPipeline from './components/ShipPipeline';
 import Certifications from './components/Certifications';
 import Education from './components/Education';
 import Contact from './components/Contact';
@@ -18,6 +25,7 @@ import WhatsAppButton from './components/WhatsAppButton';
 import CommandPalette from './components/CommandPalette';
 import AskMe from './components/AskMe';
 import CardGlow from './components/CardGlow';
+import FluidCursor from './components/FluidCursor';
 import Loader from './components/Loader';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
@@ -66,20 +74,32 @@ const App = () => {
         </a>
         <Loader />
         <StarField />
+        <FluidCursor />
+        <div className="vignette" aria-hidden="true" />
         <CardGlow />
         <CommandPalette />
         <AskMe />
         <ScrollProgress />
+        <HudStrip />
+        <Grain />
         <Header />
         <main id="main-content" tabIndex={-1} className="container mx-auto px-6 md:px-12">
-          <Hero />
+          <ZoomScene>
+            <Hero />
+          </ZoomScene>
+          <Statement />
           <About />
+          <ShipPipeline />
+          <Chapter word="ACCESS" line="Built for people who use screen readers, keyboards and switches." />
           <Experience />
-          <ClientWork />
           <Skills />
+          <Marquee />
+          <Chapter word="SHIP" line="From the first sketch to production, end to end." />
+          <CaseStudies />
           <Projects />
           <Certifications />
           <Education />
+          <Chapter word="TALK" line="Open to remote roles. Let's build something." />
           <Contact />
         </main>
         <Footer />

@@ -21,7 +21,7 @@ const About = () => {
                     transition={{ duration: 0.6, delay: 0.2 }}
                 >
                     <p>
-                        I'm a <span className="text-accent font-semibold">Full Stack &amp; DevOps Engineer</span> with 2+ years of experience building and shipping <span className="text-accent font-semibold">accessibility-first, production-scale</span> software end to end — frontend, backend APIs, databases, and cloud deployment. I work primarily with React, Node.js, and NestJS on PostgreSQL, plus AWS, Docker, and CI/CD.
+                        I'm a <span className="text-accent font-semibold">Full Stack &amp; DevOps Engineer</span> with 3 years of experience building and shipping <span className="text-accent font-semibold">accessibility-first, production-scale</span> software end to end — frontend, backend APIs, databases, and cloud deployment. I work primarily with React, Node.js, and NestJS on PostgreSQL, plus AWS, Docker, and CI/CD.
                     </p>
                     <p>
                         I am passionate about crafting efficient, high-quality software solutions and am adept at analyzing and overcoming complex technical challenges.
@@ -52,16 +52,22 @@ const About = () => {
 
                 <motion.div
                     className="md:col-span-2 relative group w-full max-w-sm mx-auto"
-                    initial={{ opacity: 0, scale: 0.8, rotate: 5 }}
-                    whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                    style={{ transformOrigin: '50% -40px' }}
+                    initial={{ opacity: 0, scale: 0.9, rotate: 8 }}
+                    whileInView={{ opacity: 1, scale: 1, rotate: -3 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.4 }}
+                    transition={{ type: 'spring', stiffness: 60, damping: 9, delay: 0.3 }}
                 >
-                    <div className="absolute -inset-1 bg-gradient-to-r from-accent via-purple-500 to-blue-500 rounded-xl blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+                    {/* Hanging frame: a cord from a pin above the photo. Decorative. */}
+                    <span aria-hidden="true" className="absolute left-1/2 -top-10 h-10 w-px -translate-x-1/2 bg-gradient-to-b from-accent/80 to-medium-gray/40" />
+                    <span aria-hidden="true" className="absolute left-1/2 -top-12 h-3 w-3 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_14px_rgb(var(--c-accent)/0.8)]" />
+                    <div className="absolute -inset-1 bg-gradient-to-r from-accent via-accent2 to-accent2 rounded-xl blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
                     <div className="relative rounded-xl overflow-hidden glass p-2">
                         <img
-                            src={`${import.meta.env.BASE_URL}pic.webp`}
+                            src={`${import.meta.env.BASE_URL}me-about.webp`}
                             alt="Chaitanya Yelamasetty"
+                            width="1000"
+                            height="1250"
                             loading="lazy"
                             className="w-full h-auto rounded-lg object-cover transform transition duration-500 group-hover:scale-105"
                         />

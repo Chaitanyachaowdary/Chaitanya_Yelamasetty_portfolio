@@ -2,7 +2,8 @@
   // Ask-AI backend for the portfolio. Deploy with:
   //   cd worker && npx wrangler deploy
   //
-  // The Gemini key is NOT in this file and must never be. Set it once with:
+  // No key is needed: answers and voice use Workers AI through the "ai" binding.
+  // Optional: to use Gemini instead, set a key (never in this file) with:
   //   npx wrangler secret put GEMINI_API_KEY
   // Secrets live encrypted on Cloudflare and are not part of this config.
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -19,18 +20,46 @@
     "head_sampling_rate": 1
   },
 
+  // AI answers: Cloudflare Workers AI (model WORKERS_AI_MODEL in ask.js, no key
+  // needed). If a GEMINI_API_KEY secret is ever added, Gemini is used instead.
+  //
   // Non-secret configuration.
   //   ALLOWED_ORIGIN — only these origins may spend the Gemini quota. The
   //   localhost entries are for development; drop them before going public if
   //   you would rather the endpoint answer only the live site.
   "vars": {
+    // Contact form email (needs the RESEND_API_KEY secret; veltore.co.in is
+    // verified in Resend). Visitors' replies come back to CONTACT_TO.
+    "CONTACT_TO": "chaitanya.yelamasetty@veltore.co.in",
+    "CONTACT_FROM": "Chaitanya Yelamasetty <chaitanya.yelamasetty@veltore.co.in>",
     "GEMINI_MODEL": "gemini-3.8-flash",
+    // Voice for spoken replies (Deepgram Aura-1): angus, asteria, arcas, orion,
+    // orpheus, athena, luna, zeus, perseus, helios, hera or stella.
+    "TTS_SPEAKER": "orion",
     "ALLOWED_ORIGIN": "https://chaitanya.veltore.co.in,http://localhost:5181,http://127.0.0.1:5181"
   },
 
-  // 20 questions per minute per IP, so one visitor cannot drain the daily
+  // Workers AI, for spoken replies (/tts). Free: 10,000 Neurons a day, shared
+  // with any other Workers AI use on the account; past that, calls fail and the
+  // site falls back to the visitor's device voice. No paid plan is needed.
+  "ai": {
+    "binding": "AI"
+  },
+
+  // 20 requests per minute per IP (a spoken reply counts as one more), so one visitor cannot drain the daily
   // free-tier allowance. period must be 10 or 60.
   "ratelimits": [
+    // Everyone together, per Cloudflare location: 60 units a minute (an answer
+    // is 1, a spoken reply 5). Stops IP-rotating bots draining the free AI
+    // allowance; a normal portfolio never comes near it.
+    {
+      "name": "RATE_LIMITER_ALL",
+      "namespace_id": "1002",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    },
     {
       "name": "RATE_LIMITER",
       "namespace_id": "1001",
